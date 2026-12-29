@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Profil Sekolah & PPDB Online</title>
+  <meta name="description" content="Profil resmi sekolah & portal Penerimaan Peserta Didik Baru (PPDB) online.">
+  <meta name="theme-color" content="#0A2A5E">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Percepat koneksi pertama ke backend Apps Script & font -->
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://drive.google.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <!-- Terapkan tema sebelum halaman tampil (tanpa kedip) -->
+  <script>
+    try {
+      var t = JSON.parse(localStorage.getItem('ppdb:v1:theme') || '""');
+      if (t !== 'light' && t !== 'dark') {
+        var b = JSON.parse(localStorage.getItem('ppdb:v1:c:pub:boot') || 'null'), m = b && b.data && b.data.settings && b.data.settings.mode_default;
+        t = m === 'gelap' ? 'dark' : m === 'terang' ? 'light' : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+      document.documentElement.dataset.theme = t;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  </script>
+  <link rel="stylesheet" href="css/app.css?v=1.0.0">
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke konten utama</a>
+
+  <!-- Header situs publik -->
+  <header class="site-head">
+    <div class="topbar"><div class="container" id="topbar"></div></div>
+    <div class="navbar">
+      <div class="container">
+        <a class="brand" href="#/beranda" data-brand="School Profile &amp; PPDB Hub" aria-label="Beranda"></a>
+        <nav class="nav-links" id="navLinks" aria-label="Menu utama"></nav>
+        <div class="nav-actions">
+          <button class="btn btn-icon btn-ghost" type="button" data-act="theme" aria-label="Ganti tema"><span data-theme-ic></span></button>
+          <a class="btn btn-soft" data-wa href="#"><span data-ic="message-circle"></span>WhatsApp Kami</a>
+          <a class="btn btn-gold" href="#/daftar">Daftar PPDB</a>
+          <button class="btn btn-icon btn-ghost menu-btn" type="button" data-act="menu" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu"><span data-ic="menu"></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobileMenu" hidden></div>
+
+  <!-- Header khusus portal PPDB -->
+  <header class="ppdb-head">
+    <div class="container">
+      <div class="row" style="gap:14px;min-width:0">
+        <a class="link-arrow small" href="#/beranda" aria-label="Kembali ke beranda" style="color:var(--text-2)"><span data-ic="arrow-left"></span><span class="back-txt">Kembali ke Beranda</span></a>
+        <a class="brand" href="#/beranda" data-brand="PPDB Online"></a>
+      </div>
+      <nav class="ppdb-tabs" aria-label="Menu PPDB">
+        <a href="#/alur" data-tab="alur">Alur PPDB</a>
+        <a href="#/daftar" data-tab="daftar">Formulir</a>
+        <a href="#/status" data-tab="status">Cek Status</a>
+      </nav>
+      <button class="btn btn-icon btn-ghost" type="button" data-act="theme" aria-label="Ganti tema"><span data-theme-ic></span></button>
+    </div>
+  </header>
+
+  <main class="site-main" id="main" tabindex="-1"></main>
+
+  <footer class="site-foot" id="footer"></footer>
+  <footer class="ppdb-foot"><div class="container" id="ppdbFoot"></div></footer>
+
+  <!-- Bar aksi cepat di HP -->
+  <div class="mbar">
+    <a class="btn btn-icon" data-wa href="#" aria-label="Konsultasi via WhatsApp"><span data-ic="message-circle"></span></a>
+    <a class="btn btn-gold" href="#/daftar"><span data-ic="school"></span>Daftar PPDB Sekarang</a>
+  </div>
+
+  <noscript><div class="setup-note">Aktifkan JavaScript untuk membuka situs ini.</div></noscript>
+
+  <script src="js/config.js?v=1.0.0" defer></script>
+  <script src="js/icons.js?v=1.0.0" defer></script>
+  <script src="js/core.js?v=1.0.0" defer></script>
+  <script src="js/formkit.js?v=1.0.0" defer></script>
+  <script src="js/public.js?v=1.0.0" defer></script>
+</body>
+</html>
